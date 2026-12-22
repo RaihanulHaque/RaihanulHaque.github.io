@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Hishab from 529 MB to 288 MB | Rahi</title>
+  <meta name="description" content="How a fine-tuned Qwen3.5-0.8B lost 45% of its file size with no measurable loss in accuracy, including the attempts that failed.">
+  <meta name="author" content="Md Raihanul Haque Rahi">
+  <meta name="theme-color" content="#0f1216">
+  <link rel="canonical" href="https://raihanulhaque.github.io/notes/hishab-288mb/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Getting Hishab from 529 MB to 288 MB">
+  <meta property="og:description" content="How a fine-tuned Qwen3.5-0.8B lost 45% of its file size with no measurable loss in accuracy, including the attempts that failed.">
+  <meta property="og:url" content="https://raihanulhaque.github.io/notes/hishab-288mb/">
+  <meta property="og:image" content="https://raihanulhaque.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rahi, AI engineer. Large models for millions. Small models for one pocket.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/img/mark.svg" type="image/svg+xml">
+
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&family=Martian+Mono:wght@300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="../../" aria-label="Rahi, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="ghost" d="M14 27V15.5c0-4 3-6.5 7-6.5h3" />
+        <path class="main" d="M10 27V15.5c0-4 3-6.5 7-6.5h3" />
+      </svg>
+      <span>rahi</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="../../#work">Work</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#research">Research</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--small" href="../../assets/Md-Raihanul-Haque-Rahi-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Sections">
+      <a href="../../#work">Work</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#research">Research</a>
+      <a href="../../#contact">Contact</a>
+      <a href="../../assets/Md-Raihanul-Haque-Rahi-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="note">
+    <article class="wrap">
+      <a class="note__back" href="../../#work">← All work</a>
+      <h1>Getting Hishab from 529 MB to 288 MB</h1>
+      <p class="note__lede">Hishab turns a message like "riksha 80, cha 20" into ledger entries on the phone. The model has to be downloaded once and then read from memory for every token it writes, so its size decides both how long people wait and how fast it answers.</p>
+
+      <figure class="note__fig">
+        <dl class="size">
+          <div class="size__row"><dt>Fine-tuned model</dt><dd><i class="bar" style="--v:529"></i><b>529 MB</b></dd><dd class="size__note">35 tokens/s on a Pixel 8</dd></div>
+          <div class="size__row"><dt>Vocabulary trimmed</dt><dd><i class="bar" style="--v:343"></i><b>343 MB</b></dd><dd class="size__note">51 tokens/s on a Pixel 8</dd></div>
+          <div class="size__row"><dt>Four layers removed</dt><dd><i class="bar" style="--v:288"></i><b>288 MB</b></dd><dd class="size__note">Speed not measured yet</dd></div>
+        </dl>
+        <figcaption>File size at 4-bit (Q4_K_M with an importance matrix). Speeds are medians of five runs with the v11 model, before and after the trim.</figcaption>
+      </figure>
+
+      <h2>A third of the model was a dictionary</h2>
+      <p>Qwen3.5-0.8B knows 248,320 tokens, and the table that stores them took 209 MB of the 529 MB file. The phone reads that whole table for every token it generates. My entire dataset, in English, Bangla and Banglish, used 5,875 of them.</p>
+      <p>I kept 38,000: every token the data uses, every single character so that any text can still be written, and the most common ASCII and Bangla tokens after that. There was no retraining. At full precision the scores were identical on both clean test sets, and generation on the phone got about 45% faster.</p>
+      <p>The cost is that rare spellings and other scripts now split into smaller pieces the model has seldom seen. No test set of mine hits this, so it's where I'd look first if the model misreads something odd.</p>
+
+      <h2>Finding layers it could live without</h2>
+      <p>After the trim, the 24 layers held 80% of the parameters. I skipped each one in turn and checked how often the model still picked the same token. Without layer 0 it agreed 6% of the time. Without layer 8, 9, 12 or 13 it agreed at least 99% of the time.</p>
+      <figure class="note__fig">
+        <div class="layers" role="img" aria-label="24 layers in a row, with layers 8, 9, 12 and 13 removed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gone"></i><i class="gone"></i><i></i><i></i><i class="gone"></i><i class="gone"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <figcaption>Layers 0 to 23. The outlined ones, 8, 9, 12 and 13, were removed.</figcaption>
+      </figure>
+      <p>I cut those four, then trained the smaller model for two epochs to match the answers of the full one. That took about 37 minutes on one A100.</p>
+
+      <h2>What didn't work</h2>
+      <ul>
+        <li><b>The first cut.</b> On an earlier version of the model, removing the same four layers cost 2.6 points on spelled-out amounts, so I left it out of the app. It only held up after I relabelled the training data. My guess is that cleaner labels stopped the two training signals from pulling against each other.</li>
+        <li><b>Narrower layers.</b> I also tried keeping all 24 layers and removing neurons from each. At 297 MB it was larger than the pruned model and scored about a point lower on the two larger test sets.</li>
+        <li><b>Guessing tokens ahead.</b> Letting the model draft its next token made it 59% faster on a server CPU. On the Pixel it went from 46.9 to 45.1 tokens per second, because the bookkeeping cost more than the guesses saved.</li>
+        <li><b>Training for 3-bit.</b> Teaching the model to expect 3-bit rounding gave nothing over simply converting it.</li>
+      </ul>
+
+      <h2>The result</h2>
+      <div class="note__table"><table>
+        <caption>Exact-match score, %. One wrong amount, category or type fails the whole message.</caption>
+        <thead><tr><th scope="col">Test set</th><th scope="col">24 layers<br><span>343 MB</span></th><th scope="col">Narrower<br><span>297 MB</span></th><th scope="col">20 layers<br><span>288 MB</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Everyday messages</th><td>94.2</td><td>92.9</td><td><b>94.4</b></td></tr>
+          <tr><th scope="row">Spelled-out amounts</th><td>89.2</td><td>88.2</td><td><b>89.9</b></td></tr>
+          <tr><th scope="row">Amounts under 10 taka</th><td>85.5</td><td>85.5</td><td><b>86.8</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>The 20-layer model looks slightly better, but I don't read it that way. Two training runs of the same recipe differ by about a point, so the fair claim is that it lost nothing I can measure.</p>
+      <p>It isn't in the app yet. Removing the same layers from the earlier version made generation about 24% faster on the Pixel, and I expect something similar here, but I want to time this one before shipping it.</p>
+
+      <p class="note__links links">
+        <a class="link-arrow" href="https://github.com/RaihanulHaque/hishab/blob/main/ml/results/EXPERIMENTS.md" target="_blank" rel="noopener">Full experiment log <span aria-hidden="true">↗</span></a>
+        <a class="link-arrow" href="https://huggingface.co/ryuma007/hishab-qwen3.5-0.8b-pipe-signed-full-v13-trim38k-L20-GGUF" target="_blank" rel="noopener">Model <span aria-hidden="true">↗</span></a>
+        <a class="link-arrow" href="../../#kiln">Kiln, the runtime it uses <span aria-hidden="true">→</span></a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Md Raihanul Haque Rahi</span>
+      <span>Hand-built. No frameworks, no trackers.</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

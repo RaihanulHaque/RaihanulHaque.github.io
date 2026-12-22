@@ -91,7 +91,7 @@
           </h1>
           <p class="hero__lede load" style="--d:5">
             At Sysnova I build LLM systems for a banking app and a streaming platform.
-            On my own time I make models small enough to run offline on a phone.
+            On my own time I build <a href="#kiln">Kiln</a>, an open-source runtime for running models offline on a phone.
           </p>
           <div class="hero__cta load" style="--d:6">
             <a class="btn btn--primary magnetic" href="#work">See the work <span aria-hidden="true">↓</span></a>
@@ -105,7 +105,7 @@
         <figure class="device load" style="--d:4" aria-label="Animated replay: the Hishab model turns a chat message into ledger entries on a phone">
           <div class="device__frame">
             <div class="device__bar">
-              <span class="device__title">Hishab</span>
+              <span class="device__title">Hishab <small>running on Kiln</small></span>
               <span class="device__status"><i class="pulse"></i> on-device</span>
             </div>
             <div class="device__screen">
@@ -178,7 +178,7 @@
         </header>
 
         <!-- Featured: Kiln -->
-        <article class="feature spot" data-reveal>
+        <article class="feature spot" id="kiln" data-reveal>
           <div class="feature__copy">
             <div class="tags"><span class="tag tag--accent">Open source</span><span class="tag">C/C++</span><span class="tag">llama.cpp</span><span class="tag">Flutter</span><span class="tag">Kotlin</span><span class="tag">Rust</span><span class="tag">React Native</span></div>
             <h3 class="feature__title">Kiln</h3>
@@ -223,6 +223,7 @@
               <h3>Hishab</h3>
               <p>A fine-tuned Qwen3.5-0.8B that turns English, Bangla, and Banglish messages into ledger entries on the phone, with no server. The latest build removes 4 of its 24 layers and heals the rest by distillation: <b>288 MB</b> and <b>94.4%</b> exact-match, with no measurable loss from the 343 MB model.</p>
               <div class="links">
+                <a class="link-arrow" href="notes/hishab-288mb/">How I shrank it <span aria-hidden="true">→</span></a>
                 <a class="link-arrow" href="https://github.com/RaihanulHaque/hishab" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                 <a class="link-arrow" href="https://huggingface.co/ryuma007/hishab-qwen3.5-0.8b-pipe-signed-full-v13-trim38k-L20-GGUF" target="_blank" rel="noopener">Model <span aria-hidden="true">↗</span></a>
               </div>
