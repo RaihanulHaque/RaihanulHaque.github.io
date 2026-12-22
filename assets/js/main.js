@@ -35,11 +35,11 @@
   var metaTheme = $('meta[name="theme-color"]');
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f4efe7' : '#0e0c0b');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#f1f2ee' : '#0f1216');
     try { localStorage.setItem('theme', t); } catch (e) {}
     document.dispatchEvent(new CustomEvent('themechange'));
   }
-  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#f4efe7' : '#0e0c0b');
+  if (metaTheme) metaTheme.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#f1f2ee' : '#0f1216');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
@@ -70,7 +70,6 @@
   var timeline = $('#timeline');
   var tlItems = $all('.tl');
   var feature = $('.feature');
-  var lastY = window.scrollY;
   var ticking = false;
 
   function onScroll() {
@@ -80,9 +79,6 @@
 
     if (nav) {
       nav.classList.toggle('is-scrolled', y > 20);
-      var menuOpen = menu && !menu.hidden;
-      if (!menuOpen) nav.classList.toggle('is-hidden', y > 700 && y > lastY + 4);
-      if (y < lastY - 4) nav.classList.remove('is-hidden');
     }
     if (progress) progress.style.setProperty('--p', docH > 0 ? (y / docH).toFixed(4) : 0);
 
@@ -105,7 +101,6 @@
       }
     }
 
-    lastY = y;
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -139,39 +134,10 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
     revealEls.forEach(function (el) { revealIO.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
-  }
-
-  /* ---------- Counters ---------- */
-  var counters = $all('[data-count]');
-  function renderCount(el, v) {
-    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var unit = (el.getAttribute('data-suffix') || '').trim();
-    el.innerHTML = v.toFixed(dec) + (unit ? '<span class="unit">' + unit + '</span>' : '');
-  }
-  function runCount(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    if (reduceMotion) { renderCount(el, target); return; }
-    var start = performance.now(), dur = 1800;
-    (function step(now) {
-      var t = clamp((now - start) / dur, 0, 1);
-      var e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t); // ease-out expo
-      renderCount(el, target * e);
-      if (t < 1) requestAnimationFrame(step);
-    })(start);
-  }
-  if ('IntersectionObserver' in window) {
-    var countIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { runCount(en.target); countIO.unobserve(en.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { countIO.observe(el); });
-  } else {
-    counters.forEach(runCount);
   }
 
   /* ---------- Cursor spotlight + magnetic buttons ---------- */
@@ -362,6 +328,7 @@
     function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     async function run() {
       if (busy) return; busy = true;
+      qEl.textContent = query; await wait(2400); // start on a finished search
       while (visible) {
         qEl.textContent = ''; resEl.classList.remove('is-on');
         await wait(700);
@@ -402,7 +369,7 @@
   }
 
   /* =========================================================
-     Hero: flow field of ember particles
+     Hero: flow field of particles
      ========================================================= */
   (function flowField() {
     var canvas = $('#field');
@@ -413,7 +380,7 @@
     var W = 0, H = 0, parts = [], running = false, visible = true, raf = 0;
     var t = 0;
     var pointer = { x: -9999, y: -9999, active: false };
-    var colEmber = '255,122,47', colText = '237,228,216', isLight = false;
+    var colAccent = '147,163,248', colText = '214,220,228', isLight = false;
 
     function hexToRgb(hex) {
       hex = hex.replace('#', '');
@@ -422,7 +389,7 @@
       return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
     }
     function readColors() {
-      try { colEmber = hexToRgb(cssVar('--accent')); colText = hexToRgb(cssVar('--text')); } catch (e) {}
+      try { colAccent = hexToRgb(cssVar('--accent')); colText = hexToRgb(cssVar('--text')); } catch (e) {}
       isLight = root.getAttribute('data-theme') === 'light';
     }
 
@@ -433,8 +400,8 @@
       p.life = 0;
       p.max = 140 + Math.random() * 260;
       p.speed = 0.55 + Math.random() * 1.1;
-      p.ember = Math.random() < 0.62;
-      p.w = p.ember ? (Math.random() < 0.15 ? 1.8 : 1.1) : 0.8;
+      p.lit = Math.random() < 0.62;
+      p.w = p.lit ? (Math.random() < 0.15 ? 1.8 : 1.1) : 0.8;
       return p;
     }
 
@@ -493,9 +460,9 @@
 
         var lifeT = p.life / p.max;
         var alpha = Math.sin(Math.PI * clamp(lifeT, 0, 1));
-        alpha *= p.ember ? (isLight ? 0.55 : 0.75) : (isLight ? 0.22 : 0.28);
+        alpha *= p.lit ? (isLight ? 0.55 : 0.75) : (isLight ? 0.22 : 0.28);
 
-        ctx.strokeStyle = 'rgba(' + (p.ember ? colEmber : colText) + ',' + alpha.toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(' + (p.lit ? colAccent : colText) + ',' + alpha.toFixed(3) + ')';
         ctx.lineWidth = p.w;
         ctx.beginPath();
         ctx.moveTo(p.px, p.py);
@@ -600,9 +567,11 @@
 
     if (reduceMotion) { renderStatic(examples[0]); return; }
 
-    var idx = 0;
+    // Open on a finished example so the first screen is never an empty box.
+    renderStatic(examples[0]);
+    var idx = 1;
     async function loop() {
-      await sleep(1400); // let the hero entrance finish
+      await sleep(3600);
       for (;;) {
         await waitVisible();
         var ex = examples[idx % examples.length];

@@ -13,7 +13,11 @@
   <meta property="og:title" content="Rahi — AI Engineer">
   <meta property="og:description" content="Large models for millions. Small models for one pocket.">
   <meta property="og:url" content="https://raihanulhaque.github.io/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raihanulhaque.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rahi, AI engineer. Large models for millions. Small models for one pocket.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 
@@ -24,6 +28,7 @@
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
     })();
   </script>
 
@@ -79,26 +84,25 @@
       <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
       <div class="hero__inner wrap">
         <div class="hero__copy">
-          <p class="eyebrow load" style="--d:0">
-            <span class="dot" aria-hidden="true"></span>
-            AI Engineer · Dhaka, Bangladesh
-          </p>
-          <h1 class="hero__title" aria-label="Large models for millions. Small models for one pocket.">
-            <span class="line"><span class="w" style="--d:1">Large</span> <span class="w" style="--d:2">models</span> <span class="w" style="--d:3">for</span> <span class="w hl" style="--d:4">millions.</span></span>
-            <span class="line"><span class="w" style="--d:5">Small</span> <span class="w" style="--d:6">models</span> <span class="w" style="--d:7">for</span> <span class="w" style="--d:8">one</span> <span class="w hl hl--accent" style="--d:9">pocket.</span></span>
+          <p class="hero__role load" style="--d:0">Md Raihanul Haque Rahi, AI engineer in Dhaka</p>
+          <h1 class="hero__title">
+            <span class="line"><span class="w" style="--d:1">Large models</span> <span class="w" style="--d:2">for millions.</span></span>
+            <span class="line"><span class="w" style="--d:3">Small models</span> <span class="w" style="--d:4">for one <span class="hl--accent">pocket.</span></span></span>
           </h1>
-          <p class="hero__lede load" style="--d:10">
-            I'm Rahi. At Sysnova I build LLM systems for a banking app and a streaming platform.
+          <p class="hero__lede load" style="--d:5">
+            At Sysnova I build LLM systems for a banking app and a streaming platform.
             On my own time I make models small enough to run offline on a phone.
           </p>
-          <div class="hero__cta load" style="--d:11">
+          <div class="hero__cta load" style="--d:6">
             <a class="btn btn--primary magnetic" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="btn btn--ghost magnetic" href="#contact">Get in touch</a>
+            <a class="btn btn--ghost magnetic" href="assets/Md-Raihanul-Haque-Rahi-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+            <span class="hero__links"><a class="hero__link" href="https://github.com/RaihanulHaque" target="_blank" rel="noopener">GitHub</a>
+            <a class="hero__link" href="https://linkedin.com/in/raihanulhaque" target="_blank" rel="noopener">LinkedIn</a></span>
           </div>
         </div>
 
         <!-- Replay of the Hishab on-device model -->
-        <figure class="device load" style="--d:7" aria-label="Animated replay: the Hishab model turns a chat message into ledger entries on a phone">
+        <figure class="device load" style="--d:4" aria-label="Animated replay: the Hishab model turns a chat message into ledger entries on a phone">
           <div class="device__frame">
             <div class="device__bar">
               <span class="device__title">Hishab</span>
@@ -113,20 +117,16 @@
               <span><b id="demoTps">0</b> tok/s</span>
               <span>288 MB</span>
               <span>Qwen3.5 · 20 layers</span>
-              <span class="offline">offline</span>
             </div>
           </div>
           <figcaption>A replay of the model's real output format. Speed is the measured v13 rate on a Pixel 8.</figcaption>
         </figure>
       </div>
-
-      <a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section about" id="about">
       <div class="wrap about__grid">
-        <div class="section__label" data-reveal><span>01</span> About</div>
         <div class="about__text">
           <p class="big" data-reveal>
             I work on two ends of AI. One end is <mark>scale</mark>: chatbots, agents, and
@@ -149,32 +149,32 @@
         </aside>
       </div>
 
-      <div class="wrap stats" role="list">
+      <div class="wrap"><div class="stats" role="list">
         <div class="stat" role="listitem" data-reveal>
-          <span class="stat__num" data-count="700" data-suffix="k">0</span>
+          <span class="stat__num">700<span class="unit">k</span></span>
           <span class="stat__label">users of the banking app my RAG chatbot serves</span>
         </div>
         <div class="stat" role="listitem" data-reveal style="--d:1">
-          <span class="stat__num" data-count="8.7" data-decimals="1" data-suffix="M">0</span>
+          <span class="stat__num">8.7<span class="unit">M</span></span>
           <span class="stat__label">users on the OTT platform my recommender serves</span>
         </div>
         <div class="stat" role="listitem" data-reveal style="--d:2">
-          <span class="stat__num" data-count="288" data-suffix=" MB">0</span>
+          <span class="stat__num">288<span class="unit"> MB</span></span>
           <span class="stat__label">fine-tuned LLM that runs offline on a phone</span>
         </div>
         <div class="stat" role="listitem" data-reveal style="--d:3">
-          <span class="stat__num" data-count="4" data-suffix="th">0</span>
+          <span class="stat__num">4<span class="unit">th</span></span>
           <span class="stat__label">globally at JAXA's Kibo Robot Programming Challenge</span>
         </div>
-      </div>
+      </div></div>
     </section>
 
     <!-- ============ WORK ============ -->
     <section class="section work" id="work">
       <div class="wrap">
         <header class="section__head">
-          <div class="section__label" data-reveal><span>02</span> Selected work</div>
-          <h2 class="section__title" data-reveal>Things I've built, <span class="muted">and what they measure.</span></h2>
+          <h2 class="section__title" data-reveal>Selected work</h2>
+          <p class="section__lede" data-reveal>Things I've built, with the numbers I measured on them.</p>
         </header>
 
         <!-- Featured: Kiln -->
@@ -184,15 +184,15 @@
             <h3 class="feature__title">Kiln</h3>
             <p class="feature__sub">An on-device LLM runtime for Android and desktop.</p>
             <p>
-              One C API for chat, decision, embedding, speech-to-text, and text-to-speech models, with
+              One C API for chat, decision, embedding, speech-to-text, text-to-speech, and text-recognition models, with
               bindings for Flutter, Kotlin, Rust, and React Native. It detects hardware acceleration instead of
               assuming it, falls back to a plain Armv8 build on older phones, and reports what actually happened:
               which backend loaded, how much memory it took, and real tokens per second.
             </p>
             <dl class="mini-stats">
-              <div><dt>505</dt><dd>C checks across Android, macOS, Linux</dd></div>
+              <div><dt>600+</dt><dd>C checks passing on Android, macOS, and Linux</dd></div>
               <div><dt>0.3 s</dt><dd>to transcribe a 3 s clip on a Pixel 8 CPU</dd></div>
-              <div><dt>5</dt><dd>model types behind one API</dd></div>
+              <div><dt>6</dt><dd>model types behind one API</dd></div>
             </dl>
             <div class="links">
               <a class="link-arrow" href="https://github.com/RaihanulHaque/kiln" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -233,7 +233,7 @@
           <article class="card spot" data-reveal style="--d:1">
             <div class="card__visual search" aria-hidden="true">
               <div class="search__box"><span class="search__prompt">$ infind search</span> <span class="search__q" id="infindQ"></span><i class="caret"></i></div>
-              <ol class="search__res" id="infindRes">
+              <ol class="search__res is-on" id="infindRes">
                 <li><b>0.881*</b><span>~/Documents/aws-invoice-march.pdf</span><em>page 1</em></li>
                 <li><b>0.627</b><span>~/Documents/purchase-orders.pdf</span><em>page 1</em></li>
               </ol>
@@ -317,9 +317,6 @@
               <div class="card__meta"><span>IUT Hackathon</span><span>LangGraph · RAG</span></div>
               <h3>AgriSense</h3>
               <p>A multi-agent system that plans a farmer's season, from costs to weather, and keeps advising as it goes. Built on real government soil and crop data by district, plus a leaf-disease classifier.</p>
-              <div class="links">
-                <a class="link-arrow" href="https://agrisense.cortextech.dev/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           </article>
 
@@ -355,8 +352,7 @@
     <section class="section xp" id="experience">
       <div class="wrap">
         <header class="section__head">
-          <div class="section__label" data-reveal><span>03</span> Experience</div>
-          <h2 class="section__title" data-reveal>Where I've <span class="muted">worked.</span></h2>
+          <h2 class="section__title" data-reveal>Experience</h2>
         </header>
 
         <ol class="timeline" id="timeline">
@@ -408,14 +404,13 @@
     <section class="section research" id="research">
       <div class="wrap">
         <header class="section__head">
-          <div class="section__label" data-reveal><span>04</span> Research &amp; recognition</div>
-          <h2 class="section__title" data-reveal>Papers, contests, <span class="muted">and open source.</span></h2>
+          <h2 class="section__title" data-reveal>Research and open source</h2>
         </header>
 
         <div class="bento">
           <div class="tile tile--paper spot" data-reveal>
-            <span class="tile__kicker">Publication · Elsevier, 2025</span>
-            <span class="tile__title">Diet Engine: A real-time food nutrition assistant system for personalized dietary guidance</span>
+            <span class="tile__kicker">Publication, Elsevier, 2025</span>
+            <h3 class="tile__title">Diet Engine: A real-time food nutrition assistant system for personalized dietary guidance</h3>
             <span class="tile__foot"><i>Food Chemistry Advances</i>
               <span class="links">
                 <a class="link-arrow" href="https://doi.org/10.1016/j.focha.2025.100978" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
@@ -424,33 +419,47 @@
             </span>
           </div>
           <div class="tile tile--kibo spot" data-reveal style="--d:1">
-            <span class="tile__kicker">JAXA · Kibo RPC 2025</span>
-            <span class="tile__big"><b>1st</b> in Bangladesh<br><b>4th</b> in the world</span>
-            <span class="tile__foot">Programmed Astrobee robots for zero-gravity navigation and object recognition aboard the ISS.</span>
-            <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="100" rx="90" ry="34"/><circle class="sat" r="4" cx="190" cy="100"/></svg>
+            <span class="tile__kicker">JAXA Kibo Robot Programming Challenge, 2025</span>
+            <h3 class="tile__big"><b>4th</b> in the world<br><b>1st</b> in Bangladesh</h3>
+            <p class="tile__foot">Programmed Astrobee robots for zero-gravity navigation and object recognition aboard the ISS.</p>
           </div>
-          <div class="tile spot" data-reveal style="--d:2">
+          <div class="tile tile--half spot" data-reveal>
             <span class="tile__kicker">Open source</span>
-            <span class="tile__title">Pull requests upstream</span>
+            <h3 class="tile__title">Merged upstream</h3>
             <ul class="prs">
-              <li><a href="https://github.com/microsoft/VibeVoice/pull/147" target="_blank" rel="noopener"><span class="pr pr--merged">merged</span><b>microsoft/VibeVoice</b><span>Module imports for a 40k+ star voice model</span></a></li>
-              <li><a href="https://github.com/Neywa-Labs/mlx-audio-swift/pull/145" target="_blank" rel="noopener"><span class="pr pr--merged">merged</span><b>mlx-audio-swift</b><span>Parakeet int8 compatibility fix</span></a></li>
-              <li><a href="https://github.com/ggml-org/llama.cpp/pull/30523" target="_blank" rel="noopener"><span class="pr">in review</span><b>llama.cpp</b><span>Return an error instead of aborting on oversized batches</span></a></li>
+              <li><a href="https://github.com/ggml-org/llama.cpp/pull/30523" target="_blank" rel="noopener"><b>ggml-org/llama.cpp</b><span class="pr pr--merged">Merged</span><span class="prs__d">A batch that is too large now returns an error instead of aborting the program</span></a></li>
+              <li><a href="https://github.com/microsoft/VibeVoice/pull/147" target="_blank" rel="noopener"><b>microsoft/VibeVoice</b><span class="pr pr--merged">Merged</span><span class="prs__d">Module imports for a 40k+ star voice model</span></a></li>
+              <li><a href="https://github.com/Neywa-Labs/mlx-audio-swift/pull/145" target="_blank" rel="noopener"><b>mlx-audio-swift</b><span class="pr pr--merged">Merged</span><span class="prs__d">Parakeet int8 compatibility fix</span></a></li>
             </ul>
           </div>
-          <a class="tile spot" data-reveal style="--d:3" href="https://codeforces.com/profile/rahi_" target="_blank" rel="noopener">
-            <span class="tile__kicker">Community</span>
-            <span class="tile__title">Teaching &amp; competitive programming</span>
-            <span class="tile__foot">Led RUET's coding club, taught C/C++ to first-years, Codeforces Pupil (1280), and the Rahi 404 YouTube channel. <span class="link-arrow"><span aria-hidden="true">↗</span></span></span>
-          </a>
-          <div class="tile tile--wide spot" data-reveal style="--d:4">
-            <span class="tile__kicker">llama.cpp · open pull request #33026</span>
-            <span class="tile__title">Depthwise convolution, vectorized</span>
-            <div class="speed" aria-label="Speedup ranges: x86 3.3 to 13.6 times, ARM 1.5 to 5.7 times">
-              <div class="speed__row"><span>x86</span><div class="range" style="--lo:3.3;--hi:13.6"><i></i></div><b>3.3–13.6×</b></div>
-              <div class="speed__row"><span>ARM</span><div class="range" style="--lo:1.5;--hi:5.7"><i></i></div><b>1.5–5.7×</b></div>
+          <div class="tile tile--half spot" data-reveal style="--d:1">
+            <span class="tile__kicker">llama.cpp, pull request in review</span>
+            <h3 class="tile__title">Depthwise convolution, up to 13.6× faster</h3>
+            <div class="speed__key" aria-hidden="true"><span>x86, Ryzen 5 8500G</span><span class="arm">ARM, Galaxy A17</span></div>
+            <dl class="speed" aria-label="Speedup over the previous kernel; in each case x86 first, then ARM">
+              <div class="speed__case">
+                <dt>512×512×256, 3×3</dt>
+                <dd><i class="bar" style="--v:5.7"></i><b>5.7×</b></dd>
+                <dd class="arm"><i class="bar" style="--v:5.7"></i><b>5.7×</b></dd>
               </div>
-            <span class="tile__foot">Speedup over the previous kernel across 60 test shapes. Output is bit-identical. Built on <code>ggml_vec_mad_f32</code>. <span class="links"><a class="link-arrow" href="https://github.com/ggml-org/llama.cpp/pull/33026" target="_blank" rel="noopener">Read the PR <span aria-hidden="true">↗</span></a></span></span>
+              <div class="speed__case">
+                <dt>112×112×32, 3×3</dt>
+                <dd><i class="bar" style="--v:13.6"></i><b>13.6×</b></dd>
+                <dd class="arm"><i class="bar" style="--v:5.1"></i><b>5.1×</b></dd>
+              </div>
+              <div class="speed__case">
+                <dt>56×56×128, 5×5, stride 2</dt>
+                <dd><i class="bar" style="--v:3.3"></i><b>3.3×</b></dd>
+                <dd class="arm"><i class="bar" style="--v:1.5"></i><b>1.5×</b></dd>
+              </div>
+            </dl>
+            <p class="tile__foot"><span>Speedup over the previous kernel. Output matches it exactly across 60 test shapes.</span>
+              <a class="link-arrow" href="https://github.com/ggml-org/llama.cpp/pull/33026" target="_blank" rel="noopener">Read the PR <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <div class="tile tile--row spot" data-reveal>
+            <h3 class="tile__title">Teaching and competitive programming</h3>
+            <p class="tile__foot">Led RUET's coding club, taught C/C++ to first-years, and run the Rahi 404 YouTube channel. Codeforces Pupil, rated 1280.</p>
+            <a class="link-arrow" href="https://codeforces.com/profile/rahi_" target="_blank" rel="noopener">Codeforces <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -460,36 +469,23 @@
     <section class="section toolkit" aria-labelledby="toolkitTitle">
       <div class="wrap">
         <header class="section__head">
-          <div class="section__label" data-reveal><span>05</span> Toolkit</div>
-          <h2 class="section__title" id="toolkitTitle" data-reveal>What I <span class="muted">reach for.</span></h2>
+          <h2 class="section__title" id="toolkitTitle" data-reveal>Toolkit</h2>
         </header>
-      </div>
-      <div class="marquee" data-reveal>
-        <div class="marquee__track">
-          <ul>
-            <li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Django</li><li>llama.cpp</li><li>LiteLLM</li><li>LangGraph</li><li>Hugging Face</li><li>TRL</li><li>Unsloth</li><li>ONNX</li><li>TFLite</li><li>MLX</li>
-          </ul>
-          <ul aria-hidden="true">
-            <li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Django</li><li>llama.cpp</li><li>LiteLLM</li><li>LangGraph</li><li>Hugging Face</li><li>TRL</li><li>Unsloth</li><li>ONNX</li><li>TFLite</li><li>MLX</li>
-          </ul>
-        </div>
-        <div class="marquee__track marquee__track--rev">
-          <ul>
-            <li>C/C++</li><li>Rust</li><li>Kotlin</li><li>Flutter</li><li>Swift</li><li>PostgreSQL</li><li>Redis</li><li>Supabase</li><li>Docker</li><li>LiveKit</li><li>Modal</li><li>OpenCV</li><li>GGUF</li>
-          </ul>
-          <ul aria-hidden="true">
-            <li>C/C++</li><li>Rust</li><li>Kotlin</li><li>Flutter</li><li>Swift</li><li>PostgreSQL</li><li>Redis</li><li>Supabase</li><li>Docker</li><li>LiveKit</li><li>Modal</li><li>OpenCV</li><li>GGUF</li>
-          </ul>
-        </div>
+        <dl class="kit">
+          <div data-reveal><dt>Languages</dt><dd><span>Python</span><span>C/C++</span><span>Rust</span><span>Kotlin</span><span>Swift</span><span>Dart</span><span>SQL</span></dd></div>
+          <div data-reveal><dt>Models</dt><dd><span>PyTorch</span><span>Hugging Face</span><span>TRL</span><span>Unsloth</span><span>MLX</span><span>OpenCV</span></dd></div>
+          <div data-reveal><dt>On-device</dt><dd><span>llama.cpp</span><span>GGUF</span><span>ONNX</span><span>TFLite</span><span>Flutter</span></dd></div>
+          <div data-reveal><dt>LLM systems</dt><dd><span>LiteLLM</span><span>LangGraph</span><span>LiveKit</span><span>Modal</span></dd></div>
+          <div data-reveal><dt>Backend</dt><dd><span>FastAPI</span><span>Django</span><span>PostgreSQL</span><span>Redis</span><span>Supabase</span><span>Docker</span></dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="wrap contact__inner">
-        <div class="section__label" data-reveal><span>06</span> Contact</div>
-        <h2 class="contact__title" data-reveal>Have something worth <span class="hl hl--accent">building?</span></h2>
-        <p class="contact__lede" data-reveal>Always happy to talk about AI engineering, or an interesting problem at either end: scale or the edge.</p>
+        <h2 class="contact__title" data-reveal>Get in touch</h2>
+        <p class="contact__lede" data-reveal>I'm always happy to talk about AI engineering, or an interesting problem at either end: scale or the edge.</p>
 
         <div class="contact__mail" data-reveal>
           <a class="mail magnetic" href="mailto:raihanulhaque007@gmail.com">raihanulhaque007@gmail.com</a>
